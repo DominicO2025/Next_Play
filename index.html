@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <title>Taskflow — A calmer way to ship</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      // Optional production configuration. Never put a Supabase service-role key here.
+      window.SUPABASE_CONFIG = { url: "", anonKey: "" };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">✦</span><span>taskflow</span></div>
+        <div class="workspace-switcher"><span class="workspace-avatar">T</span><span><b>Team workspace</b><small>Personal board</small></span><span class="chevron">⌄</span></div>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a class="nav-item active" href="#board"><span>▦</span>My board</a>
+          <a class="nav-item" href="#inbox"><span>◌</span>Inbox <em>3</em></a>
+          <a class="nav-item" href="#calendar"><span>□</span>Calendar</a>
+        </nav>
+        <div class="sidebar-label">Workspace</div>
+        <nav class="secondary-nav">
+          <a class="nav-item" href="#all"><span class="dot purple"></span>All tasks <small id="sidebar-total">0</small></a>
+          <a class="nav-item" href="#my"><span class="dot cyan"></span>My tasks</a>
+        </nav>
+        <div class="sidebar-bottom"><div class="mini-help"><span>?</span><div><b>Need a hand?</b><small>Open the quick guide</small></div></div><div class="profile"><span class="profile-avatar">YO</span><div><b>You</b><small id="auth-state">Demo workspace</small></div><span>•••</span></div></div>
+      </aside>
+
+      <main class="main-content" id="board">
+        <header class="topbar"><div class="breadcrumbs"><span>My workspace</span><b>›</b><strong>Product launch</strong></div><div class="top-actions"><button class="icon-button" title="Notifications">♢<i></i></button><button class="avatar-button">YO</button></div></header>
+        <section class="hero"><div><div class="eyebrow"><span class="live-dot"></span>PRODUCT LAUNCH <span class="slash">/</span> Q2</div><h1>Make good work happen.</h1><p>Keep the momentum going. One clear next step at a time.</p></div><button class="primary-button" id="new-task-button"><span>＋</span> New task</button></section>
+        <section class="summary-row"><div class="summary-card"><span class="summary-icon purple-bg">✦</span><div><small>All tasks</small><b id="stat-total">0</b></div></div><div class="summary-card"><span class="summary-icon orange-bg">◷</span><div><small>In progress</small><b id="stat-progress">0</b></div></div><div class="summary-card"><span class="summary-icon green-bg">✓</span><div><small>Completed</small><b id="stat-done">0</b></div></div><div class="summary-card"><span class="summary-icon red-bg">!</span><div><small>Due soon</small><b id="stat-due">0</b></div></div></section>
+        <section class="toolbar"><div class="view-tabs"><button class="tab active">Board</button><button class="tab">List</button></div><div class="board-tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search tasks..." /></label><select id="priority-filter" aria-label="Filter by priority"><option value="all">All priorities</option><option value="high">High priority</option><option value="normal">Normal priority</option><option value="low">Low priority</option></select><button class="filter-button" id="clear-filters">Clear</button></div></section>
+        <div id="notice" class="notice" role="status" hidden></div>
+        <section id="board-grid" class="board-grid" aria-label="Task board"></section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close">×</button><div class="modal-kicker">NEW TASK</div><h2 id="modal-title">Add a task</h2><form id="task-form"><label>Task title<input id="task-title" name="title" required maxlength="120" placeholder="What needs to happen?" /></label><label>Description <span>optional</span><textarea id="task-description" name="description" rows="3" placeholder="Add a little context..."></textarea></label><div class="form-row"><label>Priority<select id="task-priority" name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></label><label>Due date <span>optional</span><input id="task-due" name="due_date" type="date" /></label></div><label>Start in<select id="task-status" name="status"><option value="todo">To Do</option><option value="in_progress">In Progress</option><option value="in_review">In Review</option><option value="done">Done</option></select></label><div class="modal-actions"><button type="button" class="secondary-button" id="cancel-task">Cancel</button><button class="primary-button" type="submit">Create task</button></div></form></section></div>
+    <template id="task-template"><article class="task-card" draggable="true"><div class="task-card-top"><span class="priority-pill"></span><button class="task-menu" aria-label="Delete task">•••</button></div><h3></h3><p class="task-description"></p><div class="task-card-bottom"><span class="due-label"></span><span class="task-avatar">YO</span></div></article></template>
+    <script src="app.js"></script>
+  </body>
+</html>
